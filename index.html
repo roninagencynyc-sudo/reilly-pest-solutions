@@ -466,10 +466,14 @@
     letter-spacing: 1px;
   }
 
-  /* ─── SCROLL ANIMATION BASE ─── */
-  .reveal { opacity: 0; transform: translateY(40px); }
-  .reveal-left { opacity: 0; transform: translateX(-40px); }
-  .reveal-right { opacity: 0; transform: translateX(40px); }
+  /* ─── SCROLL ANIMATION BASE (visible by default, enhanced by JS) ─── */
+  .reveal { opacity: 1; transform: none; }
+  .reveal-left { opacity: 1; transform: none; }
+  .reveal-right { opacity: 1; transform: none; }
+  
+  .js-ready .reveal { opacity: 0; transform: translateY(40px); }
+  .js-ready .reveal-left { opacity: 0; transform: translateX(-40px); }
+  .js-ready .reveal-right { opacity: 0; transform: translateX(40px); }
 
   /* ─── MOBILE ─── */
   @media (max-width: 768px) {
@@ -707,6 +711,9 @@
 </footer>
 
 <script>
+// Mark JS as loaded immediately — content stays visible if JS fails
+document.documentElement.classList.add('js-ready');
+
 gsap.registerPlugin(ScrollTrigger);
 
 // ─── Reveal Animations ───
