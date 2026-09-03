@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reilly Pest Solutions — NYC's Trusted Exterminator Since 1999</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --green: #2d8a4e;
+    --green-dark: #1a5c32;
+    --green-light: #4ade80;
+    --cream: #f5f0e8;
+    --charcoal: #0f0f12;
+    --charcoal-2: #1a1a20;
+    --charcoal-3: #252530;
+    --gold: #c8a96e;
+    --text: #e8e4dd;
+    --text-muted: #88849c;
+    --inter: 'Inter', sans-serif;
+    --display: 'Playfair Display', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background: var(--charcoal);
+    color: var(--text);
+    font-family: var(--inter);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--charcoal); }
+  ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
+
+  /* ─── FLOATING NAV ─── */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15,15,18,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(45,138,78,0.15);
+    transition: transform 0.3s;
+  }
+  .nav.hidden { transform: translateY(-100%); }
+
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--green-light); }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--green-light);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--green-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    padding: 10px 24px;
+    background: var(--green);
+    color: #fff !important;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--green-dark) !important; transform: translateY(-1px); }
+
+  .mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 40px;
+    overflow: hidden;
+  }
+
+  section.full { min-height: 100vh; }
+  
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 400;
+  }
+
+  h1 {
+    font-size: clamp(42px, 7vw, 80px);
+    line-height: 1.05;
+    color: #fff;
+  }
+  h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  h3 {
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--green-light);
+    margin-bottom: 12px;
+  }
+
+  p { line-height: 1.7; color: var(--text-muted); font-size: 15px; }
+  p + p { margin-top: 16px; }
+
+  .gold-text { color: var(--green-light); }
+  
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--green);
+    margin: 24px 0;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    padding-top: 120px;
+    background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-2) 50%, #0d1f12 100%);
+  }
+
+  #hero h1 em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 24px 0 40px;
+    line-height: 1.7;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(45,138,78,0.12);
+    border: 1px solid rgba(45,138,78,0.25);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--green-light);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    font-family: var(--inter);
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(45,138,78,0.3);
+  }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .btn-outline:hover {
+    border-color: var(--green-light);
+    color: var(--green-light);
+    background: rgba(45,138,78,0.08);
+  }
+
+  .hero-phone {
+    margin-top: 40px;
+    font-size: 28px;
+    font-family: var(--display);
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .hero-phone span { color: var(--green-light); }
+
+  /* ─── LAYERED BACKGROUND ─── */
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bg-layer .grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(45,138,78,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,138,78,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .bg-layer .gradient-orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.08;
+  }
+  .bg-layer .orb-1 {
+    top: -200px;
+    right: -200px;
+    background: var(--green);
+  }
+  .bg-layer .orb-2 {
+    bottom: -300px;
+    left: -200px;
+    background: #4ade80;
+    width: 500px;
+    height: 500px;
+    opacity: 0.05;
+  }
+
+  /* ─── SERVICE GRID ─── */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .service-card {
+    padding: 32px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(45,138,78,0.12);
+    border-radius: 12px;
+    transition: all 0.4s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover {
+    background: rgba(45,138,78,0.06);
+    border-color: rgba(45,138,78,0.3);
+    transform: translateY(-4px);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .service-card h3 { font-size: 17px; font-family: var(--inter); font-weight: 600; margin-bottom: 8px; }
+  .service-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── STATS ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 32px;
+    margin: 40px 0;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-number {
+    font-family: var(--display);
+    font-size: clamp(48px, 6vw, 72px);
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+  }
+
+  /* ─── GUARANTEE ─── */
+  .guarantee-box {
+    padding: 48px;
+    background: linear-gradient(135deg, rgba(45,138,78,0.08), rgba(45,138,78,0.02));
+    border: 1px solid rgba(45,138,78,0.2);
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .guarantee-box .icon { font-size: 48px; margin-bottom: 16px; display: block; }
+  .guarantee-box h3 { font-size: 22px; }
+  .guarantee-box p { max-width: 600px; margin: 12px auto 0; font-size: 14px; }
+
+  /* ─── CLIENTS ─── */
+  .client-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .client-item {
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    text-align: center;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+  .client-item:hover {
+    border-color: rgba(45,138,78,0.3);
+    background: rgba(45,138,78,0.04);
+  }
+
+  /* ─── ABOUT ─── */
+  .about-content {
+    max-width: 700px;
+  }
+  .about-content .highlight {
+    font-size: 20px;
+    color: var(--text);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 40px;
+  }
+  .contact-info h3 { font-size: 18px; font-family: var(--inter); font-weight: 600; }
+  .contact-info p { margin-bottom: 8px; }
+  .contact-info .big-phone {
+    font-family: var(--display);
+    font-size: 36px;
+    color: #fff;
+    margin: 16px 0;
+  }
+  .contact-info .big-phone span { color: var(--green-light); }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-family: var(--inter);
+    margin-bottom: 12px;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: var(--green);
+  }
+  .contact-form textarea { min-height: 120px; resize: vertical; }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 40px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    background: var(--charcoal-2);
+  }
+  footer p {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* ─── SCROLL ANIMATION BASE ─── */
+  .reveal { opacity: 0; transform: translateY(40px); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); }
+  .reveal-right { opacity: 0; transform: translateX(40px); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    section { padding: 60px 20px; }
+    .nav { padding: 14px 20px; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(15,15,18,0.98); padding: 20px; gap: 16px; border-bottom: 1px solid rgba(45,138,78,0.15); }
+    .nav-links.open { display: flex; }
+    .mobile-toggle { display: block; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .service-grid { grid-template-columns: 1fr; }
+    .hero-phone { font-size: 22px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .guarantee-box { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">REILLY <span>PEST</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#guarantee">Guarantee</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="mobile-toggle" id="mobileToggle">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="bg-layer">
+    <div class="grid"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+  </div>
+  <div class="content">
+    <div class="hero-badge reveal">Serving NYC, Westchester & Long Island Since 1999</div>
+    <h1 class="reveal" style="transition-delay: 0.1s;">
+      You've Got A<br>
+      <em>Pest Problem.</em><br>
+      We've Got Your<br>
+      <em>Pest Solution.</em>
+    </h1>
+    <p class="hero-sub reveal" style="transition-delay: 0.2s;">
+      Family-owned for over 25 years. The most effective, environmentally responsible pest control in New York — with the professionalism and discretion that sets us apart.
+    </p>
+    <div class="hero-actions reveal" style="transition-delay: 0.3s;">
+      <a href="#contact" class="btn btn-primary">Get a Free Estimate →</a>
+      <a href="#services" class="btn btn-outline">Our Services</a>
+    </div>
+    <div class="hero-phone reveal" style="transition-delay: 0.4s;">
+      <span>☎</span> (718) 225-3500
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="bg-layer">
+    <div class="gradient-orb orb-2" style="top: 20%; right: -20%;"></div>
+  </div>
+  <div class="content">
+    <div class="section-label reveal">What We Do</div>
+    <h2 class="reveal">Every Pest.<br>Every Property. <span class="gold-text">Solved.</span></h2>
+    <p class="reveal" style="max-width: 600px;">From single-family homes to 40-story commercial buildings, our certified technicians deliver results the first time.</p>
+    
+    <div class="service-grid">
+      <div class="service-card reveal" style="transition-delay: 0.05s;">
+        <span class="service-icon">🏠</span>
+        <h3>Residential</h3>
+        <p>Cockroaches, rodents, ants, spiders, wildlife removal — every unwelcome guest, handled. Custom Home Protection Plans available.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay: 0.1s;">
+        <span class="service-icon">🦟</span>
+        <h3>Mosquitoes & Ticks</h3>
+        <p>100% natural, eco-friendly outdoor treatments. Protect your family from dangerous transmittable diseases. Wedding & event coverage available.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay: 0.15s;">
+        <span class="service-icon">🏢</span>
+        <h3>Commercial</h3>
+        <p>Office buildings, retail, hotels, movie studios, gyms. Custom Commercial Protection Plans with the utmost discretion.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay: 0.2s;">
+        <span class="service-icon">🍽️</span>
+        <h3>Food Processing</h3>
+        <p>Restaurants, bars, bakeries, food trucks. Zero tolerance for pests. Unmatched response time and service reporting.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay: 0.25s;">
+        <span class="service-icon">🛏️</span>
+        <h3>Bed Bugs</h3>
+        <p>100% guaranteed elimination. 4-part program: vacuum, steam, dust, chemical. 24/7 emergency service available.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay: 0.3s;">
+        <span class="service-icon">🏗️</span>
+        <h3>Construction Sites</h3>
+        <p>OSHA-certified rodent control. DEC licensed & insured. New construction and demolition abatement programs.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay: 0.35s;">
+        <span class="service-icon">🪵</span>
+        <h3>Termites</h3>
+        <p>Advance® Termite Bait System — the leading brand in termite prevention. Less invasive, non-disruptive, completely effective.</p>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="margin-top: 60px;">
+      <div class="stat reveal">
+        <div class="stat-number" data-target="25">0</div>
+        <div class="stat-label">Years Serving NYC</div>
+      </div>
+      <div class="stat reveal" style="transition-delay: 0.1s;">
+        <div class="stat-number" data-target="10000">0</div>
+        <div class="stat-label">Properties Protected</div>
+      </div>
+      <div class="stat reveal" style="transition-delay: 0.2s;">
+        <div class="stat-number" data-target="100">0</div>
+        <div class="stat-label">Satisfaction Guarantee</div>
+      </div>
+      <div class="stat reveal" style="transition-delay: 0.3s;">
+        <div class="stat-number" data-target="24">0</div>
+        <div class="stat-label">Hour Emergency Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: linear-gradient(135deg, var(--charcoal-2), var(--charcoal));">
+  <div class="content">
+    <div class="section-label reveal">About Us</div>
+    <div class="about-content">
+      <p class="highlight reveal">
+        Reilly Pest Solutions was founded over 25 years ago as a small family-owned business — and we've never lost that DNA.
+      </p>
+      <div class="divider reveal"></div>
+      <p class="reveal">
+        We built this company around one principle: the highest quality pest solutions using the most environmentally friendly methods available. Not because it's trendy — because it's the only way that works long-term.
+      </p>
+      <p class="reveal">
+        Professionalism, discretion, and effectiveness are what set us apart. Every technician is DEC licensed, insured, and trained to treat your home or business with the same care we'd treat our own.
+      </p>
+      <p class="reveal">
+        We offer the most competitive rates in the industry — because you shouldn't have to overpay for a pest-free environment.
+      </p>
+    </div>
+
+    <div class="guarantee-box reveal" id="guarantee" style="margin-top: 60px;">
+      <span class="icon">✓</span>
+      <h3>Total Customer Satisfaction Guaranteed</h3>
+      <p>Not satisfied with the results? We'll continue servicing at no additional charge. After 30 days, if the problem persists, we'll keep working until you're satisfied — or refund your last regular service payment.</p>
+      <p style="color: var(--green-light); font-weight: 600; margin-top: 16px;">That's not a promise. That's our policy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="content">
+    <div class="section-label reveal">Trusted By</div>
+    <h2 class="reveal">The Companies <span class="gold-text">We Protect</span></h2>
+    <p class="reveal" style="max-width: 500px; margin-bottom: 0;">From national builders to local property managers — they trust us with their most valuable assets.</p>
+    <div class="client-list">
+      <div class="client-item reveal" style="transition-delay: 0.05s;">Lendlease</div>
+      <div class="client-item reveal" style="transition-delay: 0.1s;">Levine Builders</div>
+      <div class="client-item reveal" style="transition-delay: 0.15s;">Gilbane Building Company</div>
+      <div class="client-item reveal" style="transition-delay: 0.2s;">Monadnock Construction</div>
+      <div class="client-item reveal" style="transition-delay: 0.25s;">Majestic Property Management</div>
+      <div class="client-item reveal" style="transition-delay: 0.3s;">Clinton Management</div>
+      <div class="client-item reveal" style="transition-delay: 0.35s;">A. Ruth & Sons Real Estate</div>
+      <div class="client-item reveal" style="transition-delay: 0.4s;">Bozzuto Management Company</div>
+      <div class="client-item reveal" style="transition-delay: 0.45s;">PRC Property Resources</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: linear-gradient(135deg, var(--charcoal), #0d1f12);">
+  <div class="content">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="reveal">Same Day Service<br><span class="gold-text">Available.</span></h2>
+    <p class="reveal" style="max-width: 500px;">Pests never take a day off. Neither do we. Call, email, or fill out the form — we'll respond in minutes, not hours.</p>
+    
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="reveal">
+          <h3>Call Us</h3>
+          <div class="big-phone"><span>☎</span> (718) 225-3500</div>
+          <p>Emergency: <strong style="color: #fff;">(917) 560-8495</strong> — 24 hours</p>
+          <p>Fax: (718) 229-5280</p>
+        </div>
+        <div class="reveal" style="margin-top: 32px;">
+          <h3>Visit Us</h3>
+          <p>264-53 Grand Central Parkway<br>Little Neck, NY 11362</p>
+        </div>
+        <div class="reveal" style="margin-top: 32px;">
+          <h3>Email</h3>
+          <p><a href="mailto:info@reillypestsolutions.com" style="color: var(--green-light); text-decoration: none;">info@reillypestsolutions.com</a></p>
+        </div>
+        <div class="reveal" style="margin-top: 32px;">
+          <h3>Office Hours</h3>
+          <p>Mon–Fri: 8:00am – 6:00pm<br>Saturday: 10:00am – 4:00pm</p>
+        </div>
+        <a href="tel:+17182253500" class="btn btn-primary reveal" style="margin-top: 24px; display: inline-flex;">☎ Call (718) 225-3500</a>
+      </div>
+      <div class="contact-form reveal">
+        <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll be in touch shortly. For immediate service, call (718) 225-3500.');">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Email Address" required>
+          <input type="tel" placeholder="Phone Number" required>
+          <select style="width:100%;padding:14px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#fff;font-size:14px;font-family:var(--inter);margin-bottom:12px;outline:none;">
+            <option value="">Select Service Needed</option>
+            <option>Residential</option>
+            <option>Mosquitoes & Ticks</option>
+            <option>Commercial</option>
+            <option>Food Processing</option>
+            <option>Bed Bugs</option>
+            <option>Construction Sites</option>
+            <option>Termites</option>
+            <option>Emergency Service</option>
+          </select>
+          <textarea placeholder="Tell us about your pest problem..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Get Your Free Estimate →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Reilly Pest Solutions — Serving NYC, Westchester & Long Island for over 25 years.</p>
+  <p style="margin-top: 8px; opacity: 0.4;">264-53 Grand Central Parkway · Little Neck, NY 11362 · (718) 225-3500</p>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ─── Reveal Animations ───
+gsap.utils.toArray('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  const dir = el.classList.contains('reveal-left') ? -40 : el.classList.contains('reveal-right') ? 40 : 40;
+  gsap.from(el, {
+    scrollTrigger: {
+      trigger: el,
+      start: 'top 85%',
+      toggleActions: 'play none none reverse',
+    },
+    y: el.classList.contains('reveal') ? 40 : 0,
+    x: el.classList.contains('reveal-left') || el.classList.contains('reveal-right') ? dir : 0,
+    opacity: 0,
+    duration: 0.8,
+    ease: 'power2.out',
+    delay: parseFloat(el.style.transitionDelay) || 0,
+  });
+});
+
+// ─── Stat Counters ───
+gsap.utils.toArray('.stat-number').forEach(stat => {
+  const target = parseInt(stat.dataset.target);
+  const suffix = target >= 1000 ? '+' : target >= 100 && target < 1000 ? '%' : '+';
+  const endVal = target >= 1000 ? target / 1000 : target;
+  
+  ScrollTrigger.create({
+    trigger: stat,
+    start: 'top 85%',
+    once: true,
+    onEnter: () => {
+      let obj = { val: 0 };
+      gsap.to(obj, {
+        val: endVal,
+        duration: 2,
+        ease: 'power2.out',
+        onUpdate: () => {
+          if (target >= 1000) {
+            stat.textContent = Math.floor(obj.val) + 'K' + (suffix === '+' ? '+' : '');
+          } else if (target >= 100) {
+            stat.textContent = Math.floor(obj.val) + '%';
+          } else {
+            stat.textContent = Math.floor(obj.val) + suffix;
+          }
+        },
+      });
+    },
+  });
+});
+
+// ─── Nav Hide/Show on Scroll ───
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const current = window.scrollY;
+  const nav = document.getElementById('nav');
+  if (current > lastScroll && current > 100) {
+    nav.classList.add('hidden');
+  } else {
+    nav.classList.remove('hidden');
+  }
+  lastScroll = current;
+});
+
+// ─── Mobile Toggle ───
+document.getElementById('mobileToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ─── Smooth scroll for nav links ───
+document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('navLinks').classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>
